@@ -10,5 +10,4 @@ class VehiculeForm(forms.ModelForm):
             "type_vehicule",
             "capacite_kg",
             "disponible",
-            "entreprise",
         ]

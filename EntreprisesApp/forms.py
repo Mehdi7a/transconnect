@@ -12,4 +12,4 @@ class EntrepriseForm(forms.ModelForm):
 class RegistrationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = Utilisateur
-        fields = ['username', 'email']
+        fields = ['username', 'email', 'telephone']

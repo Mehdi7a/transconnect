@@ -37,5 +37,14 @@
     </tbody>
 </table>
 
-<a class="btn btn-link" href="{% url 'expeditions:liste' %}">Retour</a>
+<div class="mt-3">
+    {% if user.is_authenticated %}
+        {% if user.entreprise.type_entreprise == 'transporteur' %}
+        <a class="btn btn-primary" href="{% url 'offres:ajouter' %}">Proposer une offre</a>
+        {% endif %}
+        <a class="btn btn-outline-secondary" href="{% url 'expeditions:update' expedition.reference %}">Modifier</a>
+        <a class="btn btn-outline-danger" href="{% url 'expeditions:delete' expedition.reference %}">Supprimer</a>
+    {% endif %}
+    <a class="btn btn-link" href="{% url 'expeditions:liste' %}">Retour</a>
+</div>
 {% endblock %}

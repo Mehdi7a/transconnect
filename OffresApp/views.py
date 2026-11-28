@@ -1,9 +1,9 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView, DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.core.exceptions import ValidationError
-from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
-from EntreprisesApp.models import Entreprise
+from EntreprisesApp.mixins import TransporteurRequisMixin
 from ExpeditionsApp.models import Expedition
 from VehiculesApp.models import Vehicule
 from .models import Offre
@@ -17,11 +17,6 @@ class ListeViewOffres(ListView):
     def get_queryset(self):
         return Offre.objects.select_related('expedition', 'entreprise', 'vehicule')
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['transporteurs'] = Entreprise.objects.filter(type_entreprise='transporteur')
-        return context
-
 
 class OffreDetailView(DetailView):
     model = Offre
@@ -29,17 +24,13 @@ class OffreDetailView(DetailView):
     context_object_name = 'offre'
 
 
-class OffreCreateView(CreateView):
+class OffreCreateView(TransporteurRequisMixin, CreateView):
     model = Offre
-    fields = ['expedition', 'vehicule', 'prix', 'delai_jours']  # ni statut ni entreprise
+    fields = ['expedition', 'vehicule', 'prix', 'delai_jours']
     template_name = 'offres/form.html'
 
     def get_entreprise_courante(self):
-        return get_object_or_404(
-            Entreprise,
-            pk=self.kwargs['entreprise_id'],
-            type_entreprise='transporteur'
-        )
+        return self.request.user.entreprise
 
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
@@ -62,9 +53,9 @@ class OffreCreateView(CreateView):
                        kwargs={'reference': self.object.expedition.reference})
 
 
-class OffreUpdateView(UpdateView):
+class OffreUpdateView(LoginRequiredMixin, UpdateView):
     model = Offre
-    fields = ['vehicule', 'prix', 'delai_jours']  # ni statut, ni entreprise, ni expedition
+    fields = ['vehicule', 'prix', 'delai_jours']
     template_name = 'offres/form.html'
 
     def get_form(self, form_class=None):
@@ -85,7 +76,7 @@ class OffreUpdateView(UpdateView):
         return reverse('offres:details_offre', kwargs={'pk': self.object.pk})
 
 
-class OffreDeleteView(DeleteView):
+class OffreDeleteView(LoginRequiredMixin, DeleteView):
     model = Offre
     template_name = 'offres/confirm_delete.html'
     success_url = reverse_lazy('offres:liste')

@@ -10,7 +10,9 @@
     <dt class="col-sm-3">Délai</dt><dd class="col-sm-9">{{ offre.delai_jours }} jours</dd>
     <dt class="col-sm-3">Statut</dt><dd class="col-sm-9">{{ offre.statut }}</dd>
 </dl>
+{% if user.is_authenticated %}
 <a class="btn btn-outline-secondary" href="{% url 'offres:update' offre.pk %}">Modifier</a>
 <a class="btn btn-outline-danger" href="{% url 'offres:delete' offre.pk %}">Supprimer</a>
+{% endif %}
 <a class="btn btn-link" href="{% url 'offres:liste' %}">Retour</a>
 {% endblock %}

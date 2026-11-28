@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Supprimer l'expédition{% endblock %}
+
+{% block main %}
+<h1>Supprimer l'expédition ?</h1>
+<p class="lead">{{ object.reference }} — {{ object.ville_depart }} → {{ object.ville_arrivee }}</p>
+<p>Cette action est définitive.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+    <a class="btn btn-link" href="{% url 'expeditions:liste' %}">Annuler</a>
+</form>
+{% endblock %}

@@ -10,7 +10,9 @@
     <dt class="col-sm-3">Gérant</dt><dd class="col-sm-9">{{ entreprise.gerant|default:"non défini" }}</dd>
     <dt class="col-sm-3">Créée le</dt><dd class="col-sm-9">{{ entreprise.created_at }}</dd>
 </dl>
+{% if user.is_authenticated %}
 <a class="btn btn-outline-secondary" href="{% url 'entreprises:update' entreprise.pk %}">Modifier</a>
 <a class="btn btn-outline-danger" href="{% url 'entreprises:delete' entreprise.pk %}">Supprimer</a>
+{% endif %}
 <a class="btn btn-link" href="{% url 'entreprises:liste' %}">Retour</a>
 {% endblock %}
