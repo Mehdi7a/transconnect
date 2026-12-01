@@ -3,21 +3,18 @@ URL configuration for myproject project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
 from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+
 from EntreprisesApp.views import RegistrationView
+from ExpeditionsApp.views_api import ExpeditionViewSet
 from .views import home, homeWithName
+
+# API REST (DRF)
+router = DefaultRouter()
+router.register(r"expeditions", ExpeditionViewSet, basename="expedition")
 
 urlpatterns = [
     path("", home, name="home"),
@@ -29,4 +26,5 @@ urlpatterns = [
     path("vehicules/", include("VehiculesApp.urls")),
     path("offres/", include("OffresApp.urls")),
     path("entreprises/", include("EntreprisesApp.urls")),
+    path("api/", include(router.urls)),
 ]
