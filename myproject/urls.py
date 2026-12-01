@@ -6,7 +6,9 @@ The `urlpatterns` list routes URLs to views. For more information please see:
 """
 from django.contrib import admin
 from django.urls import include, path
+from rest_framework.authtoken.views import obtain_auth_token
 from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from EntreprisesApp.views import RegistrationView
 from ExpeditionsApp.views_api import ExpeditionViewSet
@@ -26,5 +28,13 @@ urlpatterns = [
     path("vehicules/", include("VehiculesApp.urls")),
     path("offres/", include("OffresApp.urls")),
     path("entreprises/", include("EntreprisesApp.urls")),
+
+    # Authentification de l'API (avant le router)
+    path("api-auth/", include("rest_framework.urls")),
+    path("api/auth/token/", obtain_auth_token),
+    path("api/auth/jwt/", TokenObtainPairView.as_view()),
+    path("api/auth/jwt/refresh/", TokenRefreshView.as_view()),
+
+    # API REST
     path("api/", include(router.urls)),
 ]

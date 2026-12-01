@@ -10,17 +10,20 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
+from datetime import timedelta
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-vy@yl*)ve9xd8%zw+0f%2+9si(mpa+m!hnz!f6wrlrzn=4)x1m'
+# Lue depuis la variable d'environnement (ou le .env), jamais poussée sur GitHub.
+SECRET_KEY = os.environ.get(
+    "DJANGO_SECRET_KEY",
+    "django-insecure-dev-only-change-me",  # valeur de secours pour le dev local uniquement
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -42,6 +45,7 @@ INSTALLED_APPS = [
     'ExpeditionsApp',
     'OffresApp',
     'rest_framework',
+    'rest_framework.authtoken',
     'django_filters',
 ]
 
@@ -122,11 +126,44 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'EntreprisesApp.Utilisateur'
-LOGIN_URL="login"
-LOGIN_REDIRECT_URL='expeditions:liste'
-LOGOUT_REDIRECT_URL='expeditions:liste'
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = 'expeditions:liste'
+LOGOUT_REDIRECT_URL = 'expeditions:liste'
+
+
+# Django REST Framework
+
+REST_FRAMEWORK = {
+    # Filtres (workshop précédent)
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
+    # Authentification : l'ordre compte (le premier décide du 401 vs 403)
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "rest_framework.authentication.TokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
+    # Verrou par défaut : il faut être authentifié partout
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
+
+
+# SimpleJWT
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+    "USER_ID_FIELD": "user_id",  # clé primaire personnalisée de Utilisateur
+}
