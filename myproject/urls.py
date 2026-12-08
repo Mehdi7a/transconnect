@@ -11,12 +11,18 @@ from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from EntreprisesApp.views import RegistrationView
+from EntreprisesApp.views_api import EntrepriseViewSet
 from ExpeditionsApp.views_api import ExpeditionViewSet
+from OffresApp.views_api import OffreViewSet
+from VehiculesApp.views_api import VehiculeViewSet
 from .views import home, homeWithName
 
 # API REST (DRF)
 router = DefaultRouter()
 router.register(r"expeditions", ExpeditionViewSet, basename="expedition")
+router.register(r"vehicules", VehiculeViewSet, basename="vehicule")
+router.register(r"offres", OffreViewSet, basename="offre")
+router.register(r"entreprises", EntrepriseViewSet, basename="entreprise")
 
 urlpatterns = [
     path("", home, name="home"),

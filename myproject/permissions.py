@@ -1,4 +1,5 @@
 from rest_framework import permissions
+from rest_framework.exceptions import PermissionDenied
 
 ADMIN_ROLES = ("admin", "administrateur")
 
@@ -10,6 +11,14 @@ def is_admin(user):
 def get_entreprise(user):
     """Entreprise de l'utilisateur, ou None (ex. admin sans entreprise)."""
     return getattr(user, "entreprise", None)
+
+
+def get_entreprise_or_403(user):
+    """Entreprise de l'utilisateur ; 403 (et non 500) si le compte n'en a pas."""
+    entreprise = get_entreprise(user)
+    if entreprise is None:
+        raise PermissionDenied("Votre compte n'est lié à aucune entreprise.")
+    return entreprise
 
 
 class IsChargeur(permissions.BasePermission):

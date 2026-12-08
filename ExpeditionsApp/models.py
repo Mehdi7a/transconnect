@@ -30,7 +30,7 @@ class Expedition(models.Model):
         prefixe= f"EXP-{annee}-"
         last_value=(
         cls.objects.filter(reference__startswith=prefixe)
-        .order_by("reference")
+        .order_by("-reference")
         .first()
 
         )

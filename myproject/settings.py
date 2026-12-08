@@ -157,6 +157,8 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+    # Règles métier des modèles (ValidationError Django) -> 400 au lieu de 500
+    "EXCEPTION_HANDLER": "myproject.exceptions.api_exception_handler",
 }
 
 
