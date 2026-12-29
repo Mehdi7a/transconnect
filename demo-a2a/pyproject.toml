@@ -1,0 +1,21 @@
+[project]
+name = "demo-a2a"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mehdi7a", email = "MohamedMehdi.ACHOUR@esprit.tn" }
+]
+requires-python = ">=3.14.7"
+dependencies = [
+    "a2a-sdk[http-server]>=1.4,<2",
+    "mcp>=2.3,<3",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+demo-a2a = "demo_a2a:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
